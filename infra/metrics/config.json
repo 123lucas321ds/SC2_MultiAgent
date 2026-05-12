@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "service": "SC2_02",
+  "flush_interval_sec": 10,
+  "default_tags": {
+    "stage": "phase5_refactor"
+  },
+  "high_cardinality_tag_keys": [
+    "task_id",
+    "proposal_id",
+    "trace_id"
+  ],
+  "sampling": {
+    "default_rate": 1.0
+  },
+  "sinks": [
+    {
+      "type": "jsonl",
+      "path": "runtime_state/metrics/metrics.jsonl",
+      "enabled": true
+    }
+  ]
+}

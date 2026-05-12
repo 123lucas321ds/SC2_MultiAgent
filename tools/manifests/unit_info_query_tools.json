@@ -1,0 +1,1712 @@
+{
+  "config_name": "unit_info_query",
+  "version": "0.3.0",
+  "tool_group": "unit_info_query",
+  "description": "Unit-level info query tools (unit properties and collection filters).",
+  "status": "active",
+  "todo_items": [],
+  "execution_defaults": {
+    "execution_mode": "thread_bridge",
+    "concurrency_group": "query",
+    "timeout_ms": 8000,
+    "retry_policy": {
+      "max_retries": 0,
+      "backoff_ms": 0,
+      "retry_on": []
+    },
+    "idempotent": true
+  },
+  "tools": [
+    {
+      "name": "unit_check_ability_cast_range",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check if target is in ability cast range.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.in_ability_cast_range"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag",
+        "ability_id": null,
+        "target": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "in_cast_range"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "ability"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_check_has_buff",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check whether unit has a specified buff id.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.has_buff"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag and buff_id"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "has_buff"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "buff"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_check_target_in_range",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check if target is in attack range.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.target_in_range"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag",
+        "target": null,
+        "bonus_distance optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "in_range"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "combat"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_addon_state",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read terran addon connectivity state.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.has_add_on",
+        "sc2.unit.Unit.has_techlab",
+        "sc2.unit.Unit.has_reactor"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "structure_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "addon_fields"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "terran"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_buff_duration",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read remaining and max buff duration frames.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.buff_duration_remain",
+        "sc2.unit.Unit.buff_duration_max"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "buff_duration_fields"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "buff"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_buffs_state",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read active buffs and detection flags.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.buffs",
+        "sc2.unit.Unit.is_detector",
+        "sc2.unit.Unit.detect_range"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "buff_and_detection_fields"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "buff"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_cargo_state",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read transport cargo and passenger info.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.passengers",
+        "sc2.unit.Unit.cargo_used",
+        "sc2.unit.Unit.cargo_left"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "cargo_and_passenger_fields"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "cargo"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_combat_profile",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read combat capabilities and stats for unit.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.can_attack",
+        "sc2.unit.Unit.ground_dps",
+        "sc2.unit.Unit.air_dps"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "attack_flags",
+        "dps": null,
+        "range": null,
+        "armor": null,
+        "bonus_damage": null
+      },
+      "tags": [
+        "unit",
+        "read",
+        "combat"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_energy",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read energy related fields.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.energy",
+        "sc2.unit.Unit.energy_max",
+        "sc2.unit.Unit.energy_percentage"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "energy_values"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "energy"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_engaged_target",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read engaged target tag provided by engine.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.engaged_target_tag"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "engaged_target_tag"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "combat"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_harvester_state",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read harvester assignment and saturation metrics.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.assigned_harvesters",
+        "sc2.unit.Unit.ideal_harvesters",
+        "sc2.unit.Unit.surplus_harvesters"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "structure_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "assignment_metrics"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "economy"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_identity",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read immutable identity fields like type, race, tag, and aliases.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.type_id",
+        "sc2.unit.Unit.race",
+        "sc2.unit.Unit.tag"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "type_id",
+        "race": null,
+        "tag": null,
+        "tech_alias": null,
+        "unit_alias": null
+      },
+      "tags": [
+        "unit",
+        "read",
+        "identity"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_movement_state",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read movement speed, facing, and moving or attacking flags.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.movement_speed",
+        "sc2.unit.Unit.real_speed",
+        "sc2.unit.Unit.is_moving"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "movement_profile"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "movement"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_order_state",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read current orders, targets, and activity flags.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.orders",
+        "sc2.unit.Unit.order_target",
+        "sc2.unit.Unit.is_idle"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "orders",
+        "first_target": null,
+        "activity_flags": null
+      },
+      "tags": [
+        "unit",
+        "read",
+        "orders"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_position",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read 2d and 3d position plus distance helpers.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.position",
+        "sc2.unit.Unit.position3d",
+        "sc2.unit.Unit.distance_to"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag and optional target"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "position",
+        "position3d": null,
+        "distance optional": null
+      },
+      "tags": [
+        "unit",
+        "read",
+        "geometry"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_rally_targets",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read structure rally targets.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.rally_targets"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "structure_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "rally_targets"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "rally"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_resource_node_state",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read mineral or gas contents for resource units.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.mineral_contents",
+        "sc2.unit.Unit.vespene_contents",
+        "sc2.unit.Unit.has_vespene"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "resource_unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "resource_contents"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "economy"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_status_flags",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read status flags such as flying, burrowed, hallucination, and powered.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.is_flying",
+        "sc2.unit.Unit.is_burrowed",
+        "sc2.unit.Unit.is_powered"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "status_flags"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "status"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_upgrade_levels",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read unit attack, armor, and shield upgrade levels.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.attack_upgrade_level",
+        "sc2.unit.Unit.armor_upgrade_level",
+        "sc2.unit.Unit.shield_upgrade_level"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "upgrade_levels"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "upgrade"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_visibility_state",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read snapshot, visibility, cloak, and attackability states.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.is_visible",
+        "sc2.unit.Unit.is_snapshot",
+        "sc2.unit.Unit.is_cloaked"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "visibility_and_cloak_flags"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "visibility"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_vitals",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read health and shield related fields.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.health",
+        "sc2.unit.Unit.health_percentage",
+        "sc2.unit.Unit.shield_percentage"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "health",
+        "shield": null,
+        "combined_percentage": null
+      },
+      "tags": [
+        "unit",
+        "read",
+        "vitals"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_read_weapon_cooldown",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read weapon cooldown and weapon ready state.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.weapon_cooldown",
+        "sc2.unit.Unit.weapon_ready"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "cooldown_and_ready"
+      },
+      "tags": [
+        "unit",
+        "read",
+        "combat"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_copy",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Copy units collection.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.copy"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "copied_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "collection"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_custom_filter",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Apply named predicate filter supported by runtime.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.filter"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle and predicate_name"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "filtered_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "filter"
+      ],
+      "preconditions": [
+        "predicate_registered"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_filter_closer_than",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Keep units closer than threshold to position.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.closer_than"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle",
+        "distance": null,
+        "position": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "filtered_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "geometry"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_filter_exclude_type",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Exclude units by type ids.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.exclude_type"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle and excluded_types"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "filtered_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "filter"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_filter_further_than",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Keep units farther than threshold to position.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.further_than"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle",
+        "distance": null,
+        "position": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "filtered_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "geometry"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_filter_idle",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Keep only idle units.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.idle"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "idle_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "readiness"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_filter_in_attack_range_of",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Keep units within attack range of a reference unit.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.in_attack_range_of"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle",
+        "reference_unit": null,
+        "bonus_distance optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "filtered_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "combat"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_filter_in_distance_between",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Keep units with distance in open interval.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.in_distance_between"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle",
+        "position": null,
+        "min_distance": null,
+        "max_distance": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "filtered_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "geometry"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_filter_in_distance_of_group",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Keep units within distance of any unit in another group.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.in_distance_of_group"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle",
+        "other_units_handle": null,
+        "distance": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "filtered_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "geometry"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_filter_of_type",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Filter units by type ids.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.of_type"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle and unit_types"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "filtered_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "filter"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_filter_ready",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Keep only ready units with build_progress equals one.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.ready"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "ready_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "readiness"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_filter_tags_in",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Keep units whose tag is in target set.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.tags_in"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle and tag_set"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "filtered_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "filter"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_filter_tags_not_in",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Exclude units whose tag is in target set.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.tags_not_in"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle and excluded_tag_set"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "filtered_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "filter"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_filter_visible",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Keep only currently visible units.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.visible"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "visible_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "visibility"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_find_by_tag",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Find unit by tag from collection.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.find_by_tag"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle and tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "unit_or_none"
+      },
+      "tags": [
+        "units",
+        "read",
+        "lookup"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_from_proto",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Build Units collection from proto objects.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.from_proto"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "proto_units and bot_object"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "collection"
+      ],
+      "preconditions": [
+        "proto_frame_available"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_random_group_of",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Randomly sample n units from collection.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.random_group_of"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle and n"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "sampled_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "selection"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_read_amount",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read number of units in collection.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.amount"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "amount"
+      },
+      "tags": [
+        "units",
+        "read",
+        "stats"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_read_center",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read geometric center of collection.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.center"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "center_point"
+      },
+      "tags": [
+        "units",
+        "read",
+        "geometry"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_read_closest_distance_to",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read closest distance from collection to target position.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.closest_distance_to"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle and position"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "distance"
+      },
+      "tags": [
+        "units",
+        "read",
+        "geometry"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_read_closest_to",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read closest unit to target position.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.closest_to"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle and position"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "tags": [
+        "units",
+        "read",
+        "selection"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_read_collecting_workers",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read workers currently gathering or returning resources.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.collecting"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "collecting_worker_tags"
+      },
+      "tags": [
+        "units",
+        "read",
+        "economy"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_read_exists",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check whether collection is non-empty.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.exists"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "exists"
+      },
+      "tags": [
+        "units",
+        "read",
+        "stats"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_read_furthest_distance_to",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read furthest distance from collection to target position.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.furthest_distance_to"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle and position"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "distance"
+      },
+      "tags": [
+        "units",
+        "read",
+        "geometry"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_read_furthest_to",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read furthest unit from target position.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.furthest_to"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle and position"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "tags": [
+        "units",
+        "read",
+        "selection"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_read_mineral_fields",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read mineral field subset from units collection.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.mineral_field"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "mineral_field_tags"
+      },
+      "tags": [
+        "units",
+        "read",
+        "economy"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_read_prefer_idle",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Return collection ordered by idle preference.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.prefer_idle"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "ordered_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "readiness"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_read_tags",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read all tags in collection.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.tags"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "tag_set"
+      },
+      "tags": [
+        "units",
+        "read",
+        "lookup"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_read_vespene_geysers",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read vespene geyser subset from units collection.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.vespene_geyser"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "geyser_tags"
+      },
+      "tags": [
+        "units",
+        "read",
+        "economy"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_select_closest_n",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Select n closest units to position.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.closest_n_units"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle",
+        "position": null,
+        "n": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "selected_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "selection"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_select_furthest_n",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Select n furthest units from position.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.furthest_n_units"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle",
+        "position": null,
+        "n": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "selected_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "selection"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_sort_by_distance",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Sort units by distance to position.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.sorted_by_distance_to"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle",
+        "position": null,
+        "reverse optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "sorted_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "selection"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_subgroup",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Build subgroup from iterable unit list.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.subgroup"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units iterable"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "subgroup_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "collection"
+      ],
+      "preconditions": [
+        "units_exist"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "units_take",
+      "source": "unit_units",
+      "category": "unit_info_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Take first n units from collection.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.units.Units.take"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units_handle and n"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "sliced_units_handle"
+      },
+      "tags": [
+        "units",
+        "read",
+        "selection"
+      ],
+      "preconditions": [
+        "units_handle_exists"
+      ],
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,842 @@
+{
+  "config_name": "primitive_action",
+  "version": "0.3.0",
+  "tool_group": "primitive_action",
+  "description": "Primitive action tools (single command level).",
+  "status": "active",
+  "todo_items": [],
+  "execution_defaults": {
+    "execution_mode": "thread_bridge",
+    "concurrency_group": "action",
+    "timeout_ms": 15000,
+    "retry_policy": {
+      "max_retries": 0,
+      "backoff_ms": 0,
+      "retry_on": []
+    },
+    "idempotent": false
+  },
+  "tools": [
+    {
+      "name": "botai_chat_send",
+      "source": "bot_ai",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Send a chat message to all players or team only.",
+      "side_effect": "sends_chat_message",
+      "wraps": [
+        "sc2.bot_ai.BotAI.chat_send"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "message",
+        "team_only optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "sent boolean"
+      },
+      "tags": [
+        "botai",
+        "utility"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_research",
+      "source": "bot_ai",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Start upgrade research if prerequisites and resources are satisfied.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.bot_ai.BotAI.research"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "upgrade_type"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "started boolean and facility"
+      },
+      "tags": [
+        "botai",
+        "upgrade",
+        "macro"
+      ],
+      "preconditions": [
+        "upgrade_available"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_building_manage_addon_slot",
+      "source": "legacy",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Manage terran addon slot actions for eligible structures.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "common/BuildingManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Structure tag and addon action plan."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Addon command status."
+      },
+      "tags": [
+        "legacy",
+        "building",
+        "terran"
+      ],
+      "preconditions": [
+        "structure_ready"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_building_resume_construction",
+      "source": "legacy",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Reassign worker to resume halted terran construction.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "common/BuildingManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Structure tag and worker candidate."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Resume command result and worker assignment."
+      },
+      "tags": [
+        "legacy",
+        "building",
+        "act"
+      ],
+      "preconditions": [
+        "halted_structure_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_combat_issue_attack_move",
+      "source": "legacy",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Issue attack-move command to combat unit group.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "agent/action/CombatAction.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Unit tags, target point or target unit."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Acceptance result and rejected tags."
+      },
+      "tags": [
+        "legacy",
+        "combat",
+        "act"
+      ],
+      "preconditions": [
+        "units_selected"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_combat_issue_hold_position",
+      "source": "legacy",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Issue hold-position command to selected units.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "agent/action/CombatAction.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Unit tag list."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Hold command acceptance."
+      },
+      "tags": [
+        "legacy",
+        "combat",
+        "act"
+      ],
+      "preconditions": [
+        "units_selected"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_combat_issue_patrol",
+      "source": "legacy",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Issue patrol route commands to combat units.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "agent/action/CombatAction.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Unit tags and patrol waypoints."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Patrol command status."
+      },
+      "tags": [
+        "legacy",
+        "combat",
+        "act"
+      ],
+      "preconditions": [
+        "units_selected"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_combat_issue_retreat",
+      "source": "legacy",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Issue retreat move toward fallback point.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "agent/action/CombatAction.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Unit tags and retreat point."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Retreat command acceptance."
+      },
+      "tags": [
+        "legacy",
+        "combat",
+        "act"
+      ],
+      "preconditions": [
+        "fallback_point_available"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_combat_issue_stop",
+      "source": "legacy",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Issue immediate stop command to selected units.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "agent/action/CombatAction.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Unit tag list."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Stop command acceptance."
+      },
+      "tags": [
+        "legacy",
+        "combat",
+        "act"
+      ],
+      "preconditions": [
+        "units_selected"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_producer_cancel_training",
+      "source": "legacy",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Cancel a queued production item.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "common/ProducterManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Queue item id or producer tag."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Cancel result and refunded resource estimate."
+      },
+      "tags": [
+        "legacy",
+        "producer",
+        "act"
+      ],
+      "preconditions": [
+        "queued_item_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_worker_assign_gather",
+      "source": "legacy",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Assign a worker to gather resources from target node.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "common/Worker.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Worker tag and resource target."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Accepted command ids and queue mode."
+      },
+      "tags": [
+        "legacy",
+        "worker",
+        "act"
+      ],
+      "preconditions": [
+        "worker_exists",
+        "target_resource_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_worker_repair_target",
+      "source": "legacy",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Assign SCV or mule to repair target unit or structure.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "common/Worker.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Worker tag, repair target tag."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Repair command acceptance."
+      },
+      "tags": [
+        "legacy",
+        "worker",
+        "repair"
+      ],
+      "preconditions": [
+        "worker_repair_capable",
+        "target_repairable"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_worker_return_resource",
+      "source": "legacy",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Force worker to return carried resources.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "common/Worker.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Worker tag list and queue flag."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Accepted return commands."
+      },
+      "tags": [
+        "legacy",
+        "worker",
+        "act"
+      ],
+      "preconditions": [
+        "worker_carrying_resource"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_attack",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Issue attack command against unit or point.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.attack"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag and target"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "combat"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_build",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Issue build or morph command from a single unit.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.build"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag",
+        "build_type": null,
+        "target optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "build"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_build_gas",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Issue race-specific gas building command.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.build_gas"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "worker_tag and geyser_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "build"
+      ],
+      "preconditions": [
+        "worker_exists",
+        "geyser_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_gather",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Issue gather command to worker.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.gather"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "worker_tag and resource_target"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "economy"
+      ],
+      "preconditions": [
+        "worker_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_hold_position",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Issue hold-position command.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.hold_position"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "movement"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_move",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Issue move command to unit.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.move"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag and destination"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "movement"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_patrol",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Issue patrol command to position.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.patrol"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag and patrol_point"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "movement"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_repair",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Issue repair command from worker to target.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.repair"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "worker_tag and repair_target_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "repair"
+      ],
+      "preconditions": [
+        "worker_repair_capable"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_research",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Issue research command from eligible structure.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.research"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "structure_tag and upgrade_id"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "upgrade"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_return_resource",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Issue return-resource command to worker.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.return_resource"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "worker_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "economy"
+      ],
+      "preconditions": [
+        "worker_carrying_resource"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_smart",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Issue smart command to unit.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.smart"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag and target"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "generic"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_stop",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Issue immediate stop command.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.stop"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "movement"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_train",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Issue train command from a single unit.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.train"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag",
+        "unit_type": null,
+        "queue optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "train"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_use_ability",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Low-level generic ability invocation.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.__call__"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_tag",
+        "ability_id": null,
+        "target optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "ability"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "unit_cmd_warp_in",
+      "source": "unit_units",
+      "category": "primitive_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Issue warp-in command for protoss warpgate unit.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.unit.Unit.warp_in"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "warpgate_tag",
+        "unit_type": null,
+        "position": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "command_status"
+      },
+      "tags": [
+        "unit",
+        "act",
+        "train"
+      ],
+      "preconditions": [
+        "warpgate_ready"
+      ],
+      "notes": ""
+    }
+  ]
+}

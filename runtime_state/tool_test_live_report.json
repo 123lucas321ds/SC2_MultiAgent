@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "status": "skipped",
+  "instance_id": "tool_test_live_instance_01",
+  "skill_name": "tool_test",
+  "game_profile": {
+    "map": "Simple64",
+    "self_race": "Race.Terran",
+    "enemy_race": "Race.Random",
+    "enemy_difficulty": "Difficulty.VeryEasy",
+    "realtime": false
+  },
+  "execution": {
+    "mode": "real_sc2_game"
+  },
+  "summary": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [],
+  "extra": {
+    "note": "sc2_environment_unavailable_skip",
+    "error": "ModuleNotFoundError: No module named 'sc2'"
+  }
+}

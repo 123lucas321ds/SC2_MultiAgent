@@ -1,0 +1,24 @@
+{
+  "instance_id": "real_game_instance_01",
+  "runtime_mode": "phase4",
+  "cycle_interval_steps": 8,
+  "verification_window_cycles": 5,
+  "use_live_resource_budget": true,
+  "resource_budget": {
+    "minerals": 500,
+    "vespene": 0
+  },
+  "realtime": false,
+  "map_name": "AbyssalReefLE",
+  "players": {
+    "self": {
+      "race": "Terran"
+    },
+    "opponent": {
+      "type": "computer",
+      "race": "Zerg",
+      "difficulty": "Medium"
+    }
+  },
+  "tasks": []
+}

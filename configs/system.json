@@ -1,0 +1,23 @@
+{
+  "system_name": "SC2_02",
+  "stage": "phase5_refactor",
+  "runtime_mode": "phase3",
+  "cycle": {
+    "current_cycle": 1
+  },
+  "verification_window_cycles": 5,
+  "default_resource_budget": {
+    "minerals": 500,
+    "vespene": 0
+  },
+  "instances": [
+    {
+      "instance_id": "default_instance",
+      "resource_budget": {
+        "minerals": 500,
+        "vespene": 0
+      },
+      "tasks": []
+    }
+  ]
+}

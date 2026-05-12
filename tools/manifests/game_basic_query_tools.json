@@ -1,0 +1,1230 @@
+{
+  "config_name": "game_basic_query",
+  "version": "0.3.0",
+  "tool_group": "game_basic_query",
+  "description": "In-game basic state query tools.",
+  "status": "active",
+  "todo_items": [],
+  "execution_defaults": {
+    "execution_mode": "thread_bridge",
+    "concurrency_group": "query",
+    "timeout_ms": 8000,
+    "retry_policy": {
+      "max_retries": 0,
+      "backoff_ms": 0,
+      "retry_on": []
+    },
+    "idempotent": true
+  },
+  "tools": [
+    {
+      "name": "botai_can_afford",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check affordability with optional supply check.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.can_afford"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "item_id and check_supply_cost optional"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "can_afford"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "cost"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_can_cast",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check castability of an ability for unit and optional target.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.can_cast"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit",
+        "ability_id": null,
+        "target optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "can_cast"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "abilities"
+      ],
+      "preconditions": [
+        "unit_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "botai_can_feed",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check if unit can be produced with current supply.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.can_feed"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_type"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "can_feed"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "supply"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_can_place_batch",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check placement validity for multiple positions.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.can_place"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "structure_type and positions"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "per_position_can_place"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "placement"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_can_place_single",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check placement validity for one location.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.can_place_single"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "structure_type and position"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "can_place"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "placement"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_check_alert",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check whether a given alert code is active in current frame.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.alert"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "alert_code"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "alert_active"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "alert"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_find_placement",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Search valid placement around anchor point.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.find_placement"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "structure_type",
+        "near": null,
+        "max_distance optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "position_or_none"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "placement"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_get_available_abilities",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Query available abilities for unit list.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.get_available_abilities"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "units list",
+        "ignore_resource_requirements optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "per_unit_available_abilities"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "abilities"
+      ],
+      "preconditions": [
+        "units_exist"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "botai_get_next_expansion",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Find nearest available expansion by path distance.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.get_next_expansion"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "none"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "expansion_point_or_none"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "expansion"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_get_terrain_height",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read terrain height grid value for a point.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.get_terrain_height"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "position"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "terrain_height"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "terrain"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_get_terrain_z_height",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read terrain z-height for a point.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.get_terrain_z_height"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "position"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "terrain_z_height"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "terrain"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_has_creep",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check if position has creep.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.has_creep"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "position"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "has_creep"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "terrain"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_in_map_bounds",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check if a point is inside playable map bounds.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.in_map_bounds"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "position"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "in_bounds"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "terrain"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_in_pathing_grid",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check if point is pathable for ground units.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.in_pathing_grid"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "position"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "pathing_ok"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "terrain"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_in_placement_grid",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check if point is buildable in placement grid.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.in_placement_grid"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "position"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "placement_ok"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "placement"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_is_visible",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check if position is currently visible.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.is_visible"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "position"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "visible"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "vision"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_already_pending",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read pending count or progress for unit type or upgrade.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.already_pending"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_type_or_upgrade"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "pending_value"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "pending"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_enemy_start_locations",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read candidate enemy spawn locations.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.enemy_start_locations"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "none"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "point2_list"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "scouting"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_expansion_locations_dict",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read expansion location to resource cluster mapping.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.expansion_locations_dict"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "none"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "mapping_point_to_resources"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "expansion"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_expansion_locations_list",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read expansion point list.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.expansion_locations_list"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "none"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "point2_list"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "expansion"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_main_base_ramp",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read ramp object nearest own main base.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.main_base_ramp"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "none"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "ramp_metadata"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "terrain"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_owned_expansions",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read owned expansion mapping from location to townhall.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.owned_expansions"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "none"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "location_to_townhall_map"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "expansion"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_pending_upgrade",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read pending progress for upgrade.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.already_pending_upgrade"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "upgrade_type"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "progress"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "upgrade"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_start_location",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read own start location.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.start_location"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "none"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "point2"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "map"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_step_time",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read per-step processing timing statistics.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.step_time"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "none"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "min_avg_max_last_ms"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "performance"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_structure_type_build_progress",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read max build progress among structures of same type family.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.structure_type_build_progress"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "structure_type"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "progress"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "building"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_tech_requirement_progress",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read prerequisite progress for structure type.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.tech_requirement_progress"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "structure_type"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "progress"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "prerequisite"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_time",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read current in-game time in seconds.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.time"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "none"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "time_seconds"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "timing"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_time_formatted",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read current in-game time as MM:SS text.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.time_formatted"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "none"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "time_formatted"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "timing"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_units_created_counter",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read counter of created units and structures.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.units_created"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "none"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "unit_type_counter"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "stats"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_select_build_worker",
+      "source": "bot_ai",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Select worker candidate for build position.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.select_build_worker"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "position and force optional"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "worker_tag_or_none"
+      },
+      "tags": [
+        "botai",
+        "read",
+        "worker"
+      ],
+      "preconditions": [
+        "workers_exist"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_building_find_placement_candidate",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Search candidate build placements near a reference point.",
+      "side_effect": "none",
+      "wraps": [
+        "common/BuildingManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Structure type, anchor point, max distance."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Candidate positions and validity flags."
+      },
+      "tags": [
+        "legacy",
+        "building",
+        "placement"
+      ],
+      "preconditions": [
+        "placement_grid_available"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_building_read_build_progress",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read highest build progress for a structure family.",
+      "side_effect": "none",
+      "wraps": [
+        "common/BuildingManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Structure type id."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Build progress and pending counts."
+      },
+      "tags": [
+        "legacy",
+        "building",
+        "progress"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "legacy_building_read_structure_status",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read structure inventory, readiness, and build progress.",
+      "side_effect": "none",
+      "wraps": [
+        "common/BuildingManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Optional structure type and readiness filters."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Structure snapshots and grouped statistics."
+      },
+      "tags": [
+        "legacy",
+        "building",
+        "read"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "legacy_combat_read_army_overview",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read current army composition, readiness, and dispersion.",
+      "side_effect": "none",
+      "wraps": [
+        "agent/action/CombatAction.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Optional unit type and squad filters."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Army slices with readiness and position summaries."
+      },
+      "tags": [
+        "legacy",
+        "combat",
+        "read"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "legacy_combat_read_enemy_threat_snapshot",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read nearby enemy threat summary near strategic points.",
+      "side_effect": "none",
+      "wraps": [
+        "agent/action/CombatAction.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Anchor points and detection radius."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Enemy units, threat score, and anti-air profile."
+      },
+      "tags": [
+        "legacy",
+        "combat",
+        "scouting"
+      ],
+      "preconditions": [
+        "vision_available"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_combat_select_combat_units",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Select combat-capable units for a mission scope.",
+      "side_effect": "none",
+      "wraps": [
+        "agent/action/CombatAction.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Mission type, excluded tags, and minimum strength."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Selected unit tags and readiness notes."
+      },
+      "tags": [
+        "legacy",
+        "combat",
+        "selection"
+      ],
+      "preconditions": [
+        "army_overview_available"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_producer_check_prerequisites",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Check prerequisite structures and upgrades for a train target.",
+      "side_effect": "none",
+      "wraps": [
+        "common/ProducterManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Unit or upgrade id."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Prerequisite status and blockers."
+      },
+      "tags": [
+        "legacy",
+        "producer",
+        "prerequisite"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "legacy_producer_estimate_queue_eta",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Estimate completion time for queued items.",
+      "side_effect": "none",
+      "wraps": [
+        "common/ProducterManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Queue item ids or structure tags."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "ETA per item and aggregate completion windows."
+      },
+      "tags": [
+        "legacy",
+        "producer",
+        "eta"
+      ],
+      "preconditions": [
+        "queue_state_available"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_producer_read_production_slots",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read available production slots grouped by structure type.",
+      "side_effect": "none",
+      "wraps": [
+        "common/ProducterManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Optional structure type filter."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Slot list with ready and busy states."
+      },
+      "tags": [
+        "legacy",
+        "producer",
+        "slots"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "legacy_producer_read_queue_state",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read current production queue and occupancy summary.",
+      "side_effect": "none",
+      "wraps": [
+        "common/ProducterManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Optional facility tags and queue filters."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Queue items, slot states, and pending counts."
+      },
+      "tags": [
+        "legacy",
+        "producer",
+        "economy"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "legacy_worker_read_resource_assignments",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read current worker assignments to mineral and gas patches.",
+      "side_effect": "none",
+      "wraps": [
+        "common/Worker.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Optional base or resource cluster id."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Assignment table and saturation deltas."
+      },
+      "tags": [
+        "legacy",
+        "worker",
+        "economy"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "legacy_worker_read_worker_pool",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read worker pool status including idle, gathering, and constructing workers.",
+      "side_effect": "none",
+      "wraps": [
+        "common/Worker.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Optional location and role filters."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Worker snapshots by status buckets."
+      },
+      "tags": [
+        "legacy",
+        "worker",
+        "read"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "legacy_worker_select_idle_worker",
+      "source": "legacy",
+      "category": "game_basic_query",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Select an idle worker candidate for a task.",
+      "side_effect": "none",
+      "wraps": [
+        "common/Worker.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Position target and optional forced selection flag."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Selected worker tag and confidence score."
+      },
+      "tags": [
+        "legacy",
+        "worker",
+        "selection"
+      ],
+      "preconditions": [
+        "worker_pool_available"
+      ],
+      "notes": ""
+    }
+  ]
+}

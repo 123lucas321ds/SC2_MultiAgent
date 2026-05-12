@@ -1,0 +1,162 @@
+{
+  "config_name": "static_knowledge_query",
+  "version": "0.6.0",
+  "tool_group": "static_knowledge_query",
+  "description": "Out-of-game static knowledge query tools backed by Neo4j unit knowledge graph.",
+  "status": "partial",
+  "todo_items": [
+    "TODO: Add build-order and map-strategy documents into the same graph for broader RAG coverage.",
+    "TODO: Add hybrid retrieval reranker for long competitive usage paragraphs."
+  ],
+  "execution_defaults": {
+    "execution_mode": "async",
+    "concurrency_group": "knowledge",
+    "timeout_ms": 12000,
+    "retry_policy": {
+      "max_retries": 1,
+      "backoff_ms": 200,
+      "retry_on": [
+        "transient_db_error",
+        "transient_network_error"
+      ]
+    },
+    "idempotent": true
+  },
+  "tools": [
+    {
+      "name": "knowledge_query_unit_profile",
+      "source": "legacy",
+      "category": "static_knowledge_query",
+      "scope": "shared",
+      "risk_level": "low",
+      "description": "Read one unit's static profile from Neo4j by name (optionally race).",
+      "side_effect": "none",
+      "wraps": [
+        "neo4j:UnitKnowledge"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_name, optional race",
+        "unit_name": "string",
+        "race": "optional string"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "unit_profile with strong/weak counters and requirements"
+      },
+      "tags": [
+        "knowledge",
+        "read",
+        "neo4j",
+        "rag"
+      ],
+      "preconditions": [
+        "neo4j_reachable",
+        "knowledge_graph_loaded"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "knowledge_query_unit_counters",
+      "source": "legacy",
+      "category": "static_knowledge_query",
+      "scope": "shared",
+      "risk_level": "low",
+      "description": "Read strong-against and weak-against relations of one unit.",
+      "side_effect": "none",
+      "wraps": [
+        "neo4j:STRONG_AGAINST",
+        "neo4j:WEAK_AGAINST"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_name, optional race",
+        "unit_name": "string",
+        "race": "optional string"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "counter_relations"
+      },
+      "tags": [
+        "knowledge",
+        "read",
+        "counter",
+        "neo4j"
+      ],
+      "preconditions": [
+        "neo4j_reachable",
+        "knowledge_graph_loaded"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "knowledge_query_unit_core_fields",
+      "source": "legacy",
+      "category": "static_knowledge_query",
+      "scope": "shared",
+      "risk_level": "low",
+      "description": "Read one unit's core static fields: Cost, Attack, Unit stats, counters, Ability, Upgrade.",
+      "side_effect": "none",
+      "wraps": [
+        "neo4j:UnitKnowledge(core_fields)"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_name, optional race",
+        "unit_name": "string",
+        "race": "optional string"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Cost/Attack/Unit stats/Strong against/Weak against/Ability/Upgrade"
+      },
+      "tags": [
+        "knowledge",
+        "read",
+        "core_fields",
+        "neo4j",
+        "rag"
+      ],
+      "preconditions": [
+        "neo4j_reachable",
+        "knowledge_graph_loaded"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "knowledge_search_unit_knowledge",
+      "source": "legacy",
+      "category": "static_knowledge_query",
+      "scope": "shared",
+      "risk_level": "low",
+      "description": "Search unit static knowledge with fulltext query for RAG retrieval.",
+      "side_effect": "none",
+      "wraps": [
+        "neo4j.fulltext:unit_knowledge_fulltext"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "query and optional limit",
+        "query": "string",
+        "limit": "optional int"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "ranked knowledge hits"
+      },
+      "tags": [
+        "knowledge",
+        "read",
+        "search",
+        "rag",
+        "neo4j"
+      ],
+      "preconditions": [
+        "neo4j_reachable",
+        "knowledge_graph_loaded"
+      ],
+      "notes": ""
+    }
+  ]
+}

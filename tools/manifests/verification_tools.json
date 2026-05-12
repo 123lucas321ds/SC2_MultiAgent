@@ -1,0 +1,313 @@
+{
+  "config_name": "verification",
+  "version": "0.3.0",
+  "tool_group": "verification",
+  "description": "Execution verification tools (acceptance and root-cause checks).",
+  "status": "active",
+  "todo_items": [],
+  "execution_defaults": {
+    "execution_mode": "thread_bridge",
+    "concurrency_group": "verify",
+    "timeout_ms": 8000,
+    "retry_policy": {
+      "max_retries": 0,
+      "backoff_ms": 0,
+      "retry_on": []
+    },
+    "idempotent": true
+  },
+  "tools": [
+    {
+      "name": "botai_read_structures_without_construction_scvs",
+      "source": "bot_ai",
+      "category": "verification",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Read terran structures lacking assigned construction SCVs.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.structures_without_construction_SCVs"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "none"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "structure_tags"
+      },
+      "tags": [
+        "botai",
+        "verify",
+        "building"
+      ],
+      "preconditions": [],
+      "notes": ""
+    },
+    {
+      "name": "botai_read_worker_en_route_to_build",
+      "source": "bot_ai",
+      "category": "verification",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Count workers currently en route to construct given structure type.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.bot_ai.BotAI.worker_en_route_to_build"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "structure_type"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "worker_count"
+      },
+      "tags": [
+        "botai",
+        "verify",
+        "worker"
+      ],
+      "preconditions": [
+        "workers_exist"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_building_detect_orphaned_construction",
+      "source": "legacy",
+      "category": "verification",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Find structures without active construction workers.",
+      "side_effect": "none",
+      "wraps": [
+        "common/BuildingManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Optional structure type filter."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Orphaned structure list with urgency score."
+      },
+      "tags": [
+        "legacy",
+        "building",
+        "verify"
+      ],
+      "preconditions": [
+        "structure_state_available"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_building_verify_structure_started",
+      "source": "legacy",
+      "category": "verification",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Verify issued build command has transitioned into started construction.",
+      "side_effect": "none",
+      "wraps": [
+        "common/BuildingManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Command id or expected structure signature."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Accepted, in_progress, failed, insufficient_evidence."
+      },
+      "tags": [
+        "legacy",
+        "building",
+        "verify"
+      ],
+      "preconditions": [
+        "verification_window_elapsed"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_combat_verify_combat_orders",
+      "source": "legacy",
+      "category": "verification",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Verify combat commands transitioned into expected order states.",
+      "side_effect": "none",
+      "wraps": [
+        "agent/action/CombatAction.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Expected command signatures and unit tags."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Verified, in_progress, failed, insufficient_evidence buckets."
+      },
+      "tags": [
+        "legacy",
+        "combat",
+        "verify"
+      ],
+      "preconditions": [
+        "verification_window_elapsed"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_producer_collect_blockers",
+      "source": "legacy",
+      "category": "verification",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Detect blockers that prevent queue commands from starting.",
+      "side_effect": "none",
+      "wraps": [
+        "common/ProducterManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Candidate queue item ids."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Blocker list such as supply, power, tech, or occupancy."
+      },
+      "tags": [
+        "legacy",
+        "producer",
+        "verify"
+      ],
+      "preconditions": [
+        "queue_state_available"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_worker_track_build_travel_state",
+      "source": "legacy",
+      "category": "verification",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Determine whether a building SCV is en route or already constructing.",
+      "side_effect": "none",
+      "wraps": [
+        "common/Worker.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Worker tag and structure type."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Build phase enum and evidence."
+      },
+      "tags": [
+        "legacy",
+        "worker",
+        "verify"
+      ],
+      "preconditions": [
+        "worker_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_worker_verify_worker_order",
+      "source": "legacy",
+      "category": "verification",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Verify worker orders match requested assignments.",
+      "side_effect": "none",
+      "wraps": [
+        "common/Worker.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Worker tags and expected order signatures."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Verified, in_progress, mismatch, unknown buckets."
+      },
+      "tags": [
+        "legacy",
+        "worker",
+        "verify"
+      ],
+      "preconditions": [
+        "worker_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "verify_scv_build_order_phase",
+      "source": "unit_units",
+      "category": "verification",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Determine SCV build order phase as en_route or constructing using order and target evidence.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.orders",
+        "sc2.unit.Unit.order_target",
+        "sc2.bot_ai.BotAI.worker_en_route_to_build"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "scv_tag and structure_type"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "phase enum and evidence"
+      },
+      "tags": [
+        "verify",
+        "scv",
+        "build"
+      ],
+      "preconditions": [
+        "worker_exists"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "verify_scv_route_vs_constructing",
+      "source": "unit_units",
+      "category": "verification",
+      "scope": "instance",
+      "risk_level": "low",
+      "description": "Verify whether SCV is still traveling or has started construction.",
+      "side_effect": "none",
+      "wraps": [
+        "sc2.unit.Unit.is_constructing_scv",
+        "sc2.unit.Unit.distance_to",
+        "sc2.unit.Unit.order_target"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "scv_tag and expected_build_site"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "verification_status and confidence"
+      },
+      "tags": [
+        "verify",
+        "scv",
+        "build"
+      ],
+      "preconditions": [
+        "worker_exists"
+      ],
+      "notes": ""
+    }
+  ]
+}

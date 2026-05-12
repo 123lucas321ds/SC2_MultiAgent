@@ -1,0 +1,28 @@
+{
+  "clients": [
+    {
+      "name": "qwen_plus",
+      "api_key": "env:DASHSCOPE_API_KEY",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "model": "qwen-plus"
+    },
+    {
+      "name": "qwen_turbo",
+      "api_key": "env:DASHSCOPE_API_KEY",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "model": "qwen-turbo"
+    },
+    {
+      "name": "gpt_4o_mini",
+      "api_key": "env:OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-4o-mini"
+    },
+    {
+      "name": "minimax_chat",
+      "api_key": "env:MINIMAX_API_KEY",
+      "base_url": "https://api.minimax.chat/v1",
+      "model": "MiniMax-M2"
+    }
+  ]
+}

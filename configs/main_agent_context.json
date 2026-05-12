@@ -1,0 +1,13 @@
+{
+  "model": "qwen3.5-plus",
+  "context_budget_tokens": 12000,
+  "trigger_tokens": 12000,
+  "segment_ratios": {
+    "old": 0.5,
+    "mid": 0.3,
+    "recent": 0.2
+  },
+  "old_target_records": 5,
+  "mid_target_records": 6,
+  "parallel_compression": true
+}

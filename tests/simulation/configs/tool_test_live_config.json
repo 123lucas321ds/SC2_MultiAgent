@@ -1,0 +1,143 @@
+{
+  "instance_id": "tool_test_live_instance_01",
+  "skill_name": "tool_test",
+  "skill_dirs": {
+    "flow_dir": "skills/test_definitions/flows",
+    "tool_list_dir": "skills/test_definitions/tool_lists"
+  },
+  "game_profile": {
+    "map": "Simple64",
+    "self_race": "Race.Terran",
+    "enemy_race": "Race.Random",
+    "enemy_difficulty": "Difficulty.VeryEasy",
+    "realtime": false
+  },
+  "run_policy": {
+    "mode": "persistent",
+    "first_trigger_iteration": 8,
+    "periodic_interval_iterations": 96,
+    "max_iterations": 300,
+    "max_runs": 0,
+    "knowledge_every_n_runs": 3,
+    "event_trigger": {
+      "enabled": true,
+      "mineral_delta": 100,
+      "vespene_delta": 50,
+      "supply_used_delta": 1,
+      "worker_count_delta": 1,
+      "structure_count_delta": 1,
+      "unit_count_delta": 2
+    }
+  },
+  "trace": {
+    "enabled": true,
+    "step_every_iteration": true,
+    "print_inputs": true,
+    "print_outputs": true,
+    "max_preview_chars": 1200
+  },
+  "direct_cases": [
+    {
+      "case_id": "read_time",
+      "tool_name": "botai_read_time",
+      "inputs": {}
+    },
+    {
+      "case_id": "read_time_formatted",
+      "tool_name": "botai_read_time_formatted",
+      "inputs": {}
+    },
+    {
+      "case_id": "read_step_time",
+      "tool_name": "botai_read_step_time",
+      "inputs": {}
+    },
+    {
+      "case_id": "read_start_location",
+      "tool_name": "botai_read_start_location",
+      "inputs": {}
+    },
+    {
+      "case_id": "read_enemy_start_locations",
+      "tool_name": "botai_read_enemy_start_locations",
+      "inputs": {}
+    },
+    {
+      "case_id": "read_worker_pool",
+      "tool_name": "legacy_worker_read_worker_pool",
+      "inputs": {}
+    },
+    {
+      "case_id": "read_structure_status",
+      "tool_name": "legacy_building_read_structure_status",
+      "inputs": {}
+    },
+    {
+      "case_id": "read_production_queue_state",
+      "tool_name": "legacy_producer_read_queue_state",
+      "inputs": {}
+    }
+  ],
+  "parallel_cases": [
+    {
+      "case_id": "parallel_read_batch",
+      "max_parallel": 3,
+      "requests": [
+        {
+          "tool_name": "botai_read_time",
+          "inputs": {}
+        },
+        {
+          "tool_name": "botai_read_time_formatted",
+          "inputs": {}
+        },
+        {
+          "tool_name": "botai_read_step_time",
+          "inputs": {}
+        }
+      ]
+    }
+  ],
+  "chain_cases": [
+    {
+      "case_id": "chain_townhall_tag_to_orders_and_abilities",
+      "owned_expansions_tool": "botai_read_owned_expansions",
+      "queue_state_tool": "legacy_producer_read_queue_state",
+      "abilities_tool": "botai_get_available_abilities"
+    }
+  ],
+  "knowledge_cases": [
+    {
+      "case_id": "knowledge_profile_marine",
+      "tool_name": "knowledge_query_unit_profile",
+      "inputs": {
+        "unit_name": "Marine",
+        "race": "Terran"
+      }
+    },
+    {
+      "case_id": "knowledge_counters_marine",
+      "tool_name": "knowledge_query_unit_counters",
+      "inputs": {
+        "unit_name": "Marine",
+        "race": "Terran"
+      }
+    },
+    {
+      "case_id": "knowledge_core_fields_marine",
+      "tool_name": "knowledge_query_unit_core_fields",
+      "inputs": {
+        "unit_name": "Marine",
+        "race": "Terran"
+      }
+    },
+    {
+      "case_id": "knowledge_search_marine",
+      "tool_name": "knowledge_search_unit_knowledge",
+      "inputs": {
+        "query": "Marine",
+        "limit": 3
+      }
+    }
+  ]
+}

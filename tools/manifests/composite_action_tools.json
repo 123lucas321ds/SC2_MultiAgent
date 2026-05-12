@@ -1,0 +1,325 @@
+{
+  "config_name": "composite_action",
+  "version": "0.3.0",
+  "tool_group": "composite_action",
+  "description": "Composite action tools (multi-step tactical wrappers).",
+  "status": "active",
+  "todo_items": [],
+  "execution_defaults": {
+    "execution_mode": "thread_bridge",
+    "concurrency_group": "action",
+    "timeout_ms": 15000,
+    "retry_policy": {
+      "max_retries": 0,
+      "backoff_ms": 0,
+      "retry_on": []
+    },
+    "idempotent": false
+  },
+  "tools": [
+    {
+      "name": "botai_build",
+      "source": "bot_ai",
+      "category": "composite_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Unified building command with automatic placement and worker selection.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.bot_ai.BotAI.build"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "building",
+        "near": null,
+        "max_distance optional": null,
+        "build_worker optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "accepted boolean and command context"
+      },
+      "tags": [
+        "botai",
+        "build",
+        "macro"
+      ],
+      "preconditions": [
+        "resource_available",
+        "placement_found"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "botai_distribute_workers",
+      "source": "bot_ai",
+      "category": "composite_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Rebalance workers across mineral and gas income targets.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.bot_ai.BotAI.distribute_workers"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "resource_ratio optional"
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "moved_workers and target_saturation"
+      },
+      "tags": [
+        "botai",
+        "worker",
+        "economy"
+      ],
+      "preconditions": [
+        "workers_exist"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "botai_expand_now",
+      "source": "bot_ai",
+      "category": "composite_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Expand by constructing a townhall at next or specified expansion location.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.bot_ai.BotAI.expand_now"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "building optional",
+        "max_distance optional": null,
+        "location optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "queued boolean and selected location"
+      },
+      "tags": [
+        "botai",
+        "macro",
+        "expansion"
+      ],
+      "preconditions": [
+        "can_afford_townhall"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "botai_train",
+      "source": "bot_ai",
+      "category": "composite_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Batch train unit type across eligible structures.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "sc2.bot_ai.BotAI.train"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "unit_type",
+        "amount optional": null,
+        "closest_to optional": null
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "trained_count and rejected_reasons"
+      },
+      "tags": [
+        "botai",
+        "train",
+        "macro"
+      ],
+      "preconditions": [
+        "producer_available",
+        "can_afford"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_building_issue_build_structure",
+      "source": "legacy",
+      "category": "composite_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Issue construction command through selected worker.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "common/BuildingManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Structure type, worker tag, position."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Acceptance and command metadata."
+      },
+      "tags": [
+        "legacy",
+        "building",
+        "act"
+      ],
+      "preconditions": [
+        "worker_exists",
+        "resource_available",
+        "placement_valid"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_building_reserve_position",
+      "source": "legacy",
+      "category": "composite_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Reserve a build position before issuing construction order.",
+      "side_effect": "modifies_reservation_store",
+      "wraps": [
+        "common/BuildingManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Position, structure type, reservation ttl."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Reservation id and lock metadata."
+      },
+      "tags": [
+        "legacy",
+        "building",
+        "reservation"
+      ],
+      "preconditions": [
+        "position_valid"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_combat_issue_focus_fire",
+      "source": "legacy",
+      "category": "composite_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Issue focus-fire sequence over prioritized enemy targets.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "agent/action/CombatAction.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Unit tags and target priority list."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Issued commands and dropped targets."
+      },
+      "tags": [
+        "legacy",
+        "combat",
+        "act"
+      ],
+      "preconditions": [
+        "units_selected",
+        "targets_visible"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_producer_enqueue_training",
+      "source": "legacy",
+      "category": "composite_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Enqueue a training item into selected production structure.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "common/ProducterManager.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Unit type, producer structure, queue mode."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Acceptance flag and command metadata."
+      },
+      "tags": [
+        "legacy",
+        "producer",
+        "act"
+      ],
+      "preconditions": [
+        "resource_available",
+        "producer_ready"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_worker_assign_build_task",
+      "source": "legacy",
+      "category": "composite_action",
+      "scope": "instance",
+      "risk_level": "high",
+      "description": "Assign a worker to start or continue a building task.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "common/Worker.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Worker tag, structure type, and placement target."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Assignment result and expected travel state."
+      },
+      "tags": [
+        "legacy",
+        "worker",
+        "build"
+      ],
+      "preconditions": [
+        "worker_exists",
+        "build_target_valid"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "legacy_worker_rebalance_workers",
+      "source": "legacy",
+      "category": "composite_action",
+      "scope": "instance",
+      "risk_level": "medium",
+      "description": "Rebalance workers among bases and gas/mineral nodes.",
+      "side_effect": "modifies_game_orders",
+      "wraps": [
+        "common/Worker.py"
+      ],
+      "input_schema": {
+        "type": "object",
+        "summary": "Resource ratio target and optional base filters."
+      },
+      "output_schema": {
+        "type": "object",
+        "summary": "Migration plan and issued gather commands."
+      },
+      "tags": [
+        "legacy",
+        "worker",
+        "economy"
+      ],
+      "preconditions": [
+        "bases_exist"
+      ],
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "provider": "openai_compatible",
+  "clients_config_path": "infra/llm/clients.json",
+  "routing_mode": "round_robin_all",
+  "routing_family": "qwen",
+  "sticky_client_name": "qwen_plus",
+  "retry_strategy": "auto",
+  "enable_live_calls": false,
+  "timeout_seconds": 30.0,
+  "max_retries": 3,
+  "retry_backoff_seconds": 1.0,
+  "temperature": 0.2,
+  "max_tokens": 2500
+}

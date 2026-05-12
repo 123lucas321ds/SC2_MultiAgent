@@ -1,0 +1,17 @@
+{
+  "level": "INFO",
+  "format": "json",
+  "include_timestamp": true,
+  "include_logger_name": true,
+  "default_fields": {
+    "service": "SC2_02",
+    "component": "agent-runtime"
+  },
+  "sinks": [
+    {
+      "type": "jsonl",
+      "path": "runtime_state/logs/runtime.log.jsonl",
+      "enabled": true
+    }
+  ]
+}

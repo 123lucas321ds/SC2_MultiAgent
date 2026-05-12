@@ -1,0 +1,284 @@
+{
+  "ok": true,
+  "instance_id": "tool_test_instance_01",
+  "test_game_profile": {
+    "map": "Simple64",
+    "self_race": "Race.Terran",
+    "enemy_race": "Race.Random",
+    "enemy_difficulty": "Difficulty.VeryEasy",
+    "realtime": false
+  },
+  "skill_name": "tool_test",
+  "summary": {
+    "total": 14,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 4
+  },
+  "results": [
+    {
+      "case_id": "read_time",
+      "tool_name": "botai_read_time",
+      "status": "passed",
+      "duration_ms": 10.983499931171536,
+      "success": true,
+      "blocked_reason": null,
+      "error": null,
+      "note": null,
+      "output": {
+        "ok": true,
+        "tool_name": "botai_read_time",
+        "time": 12.5
+      }
+    },
+    {
+      "case_id": "read_time_formatted",
+      "tool_name": "botai_read_time_formatted",
+      "status": "passed",
+      "duration_ms": 4.746000049635768,
+      "success": true,
+      "blocked_reason": null,
+      "error": null,
+      "note": null,
+      "output": {
+        "ok": true,
+        "tool_name": "botai_read_time_formatted",
+        "time_formatted": "00:12"
+      }
+    },
+    {
+      "case_id": "read_step_time",
+      "tool_name": "botai_read_step_time",
+      "status": "passed",
+      "duration_ms": 4.635399905964732,
+      "success": true,
+      "blocked_reason": null,
+      "error": null,
+      "note": null,
+      "output": {
+        "ok": true,
+        "tool_name": "botai_read_step_time",
+        "step_time": {
+          "step": 8,
+          "frame_ms": 22
+        }
+      }
+    },
+    {
+      "case_id": "read_start_location",
+      "tool_name": "botai_read_start_location",
+      "status": "passed",
+      "duration_ms": 5.742100067436695,
+      "success": true,
+      "blocked_reason": null,
+      "error": null,
+      "note": null,
+      "output": {
+        "ok": true,
+        "tool_name": "botai_read_start_location",
+        "start_location": {
+          "x": 31.5,
+          "y": 141.5
+        }
+      }
+    },
+    {
+      "case_id": "read_enemy_start_locations",
+      "tool_name": "botai_read_enemy_start_locations",
+      "status": "passed",
+      "duration_ms": 5.287099862471223,
+      "success": true,
+      "blocked_reason": null,
+      "error": null,
+      "note": null,
+      "output": {
+        "ok": true,
+        "tool_name": "botai_read_enemy_start_locations",
+        "enemy_start_locations": [
+          {
+            "x": 134.5,
+            "y": 29.5
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "read_worker_pool",
+      "tool_name": "legacy_worker_read_worker_pool",
+      "status": "passed",
+      "duration_ms": 5.3159999661147594,
+      "success": true,
+      "blocked_reason": null,
+      "error": null,
+      "note": null,
+      "output": {
+        "ok": true,
+        "tool_name": "legacy_worker_read_worker_pool",
+        "worker_pool": {
+          "total_workers": 2,
+          "idle_workers": 1,
+          "sample_idle_worker_tags": [
+            1001
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "read_structure_status",
+      "tool_name": "legacy_building_read_structure_status",
+      "status": "passed",
+      "duration_ms": 5.777900107204914,
+      "success": true,
+      "blocked_reason": null,
+      "error": null,
+      "note": null,
+      "output": {
+        "ok": true,
+        "tool_name": "legacy_building_read_structure_status",
+        "structure_status": {
+          "total": 2,
+          "ready": 2,
+          "idle": 0
+        }
+      }
+    },
+    {
+      "case_id": "read_production_queue_state",
+      "tool_name": "legacy_producer_read_queue_state",
+      "status": "passed",
+      "duration_ms": 4.023900022730231,
+      "success": true,
+      "blocked_reason": null,
+      "error": null,
+      "note": null,
+      "output": {
+        "ok": true,
+        "tool_name": "legacy_producer_read_queue_state",
+        "queue_state": [
+          {
+            "structure_tag": 2001,
+            "queue_length": 1,
+            "orders": [
+              {
+                "ability": "TRAIN_SCV",
+                "progress": 0.45,
+                "target": "queue_slot_1"
+              }
+            ]
+          },
+          {
+            "structure_tag": 2002,
+            "queue_length": 1,
+            "orders": [
+              {
+                "ability": "TRAIN_MARINE",
+                "progress": 0.3,
+                "target": "queue_slot_1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "chain_owned_expansions",
+      "tool_name": "botai_read_owned_expansions",
+      "status": "passed",
+      "duration_ms": 4.3073000852018595,
+      "success": true,
+      "blocked_reason": null,
+      "error": null,
+      "note": null,
+      "output": {
+        "ok": true,
+        "tool_name": "botai_read_owned_expansions",
+        "owned_expansions": [
+          {
+            "location": {
+              "x": 40.0,
+              "y": 120.0
+            },
+            "townhall": {
+              "tag": 2001,
+              "type": "COMMANDCENTER",
+              "position": {
+                "x": 2001.0,
+                "y": 2001.0
+              },
+              "is_idle": false,
+              "is_ready": true,
+              "build_progress": 1.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "chain_available_abilities",
+      "tool_name": "botai_get_available_abilities",
+      "status": "passed",
+      "duration_ms": 5.083699943497777,
+      "success": true,
+      "blocked_reason": null,
+      "error": null,
+      "note": null,
+      "output": {
+        "ok": true,
+        "tool_name": "botai_get_available_abilities",
+        "per_unit_available_abilities": [
+          {
+            "unit_tag": 2001,
+            "abilities": [
+              "TRAIN_SCV",
+              "LIFT_COMMANDCENTER"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "knowledge_profile_marine",
+      "tool_name": "knowledge_query_unit_profile",
+      "status": "skipped",
+      "duration_ms": 6.708999862894416,
+      "success": false,
+      "blocked_reason": null,
+      "error": "neo4j python driver not available. Use `conda run -n LLM ...` or install neo4j package first.",
+      "note": "knowledge_env_not_ready",
+      "output": null
+    },
+    {
+      "case_id": "knowledge_counters_marine",
+      "tool_name": "knowledge_query_unit_counters",
+      "status": "skipped",
+      "duration_ms": 6.657500052824616,
+      "success": false,
+      "blocked_reason": null,
+      "error": "neo4j python driver not available. Use `conda run -n LLM ...` or install neo4j package first.",
+      "note": "knowledge_env_not_ready",
+      "output": null
+    },
+    {
+      "case_id": "knowledge_core_fields_marine",
+      "tool_name": "knowledge_query_unit_core_fields",
+      "status": "skipped",
+      "duration_ms": 7.947399979457259,
+      "success": false,
+      "blocked_reason": null,
+      "error": "neo4j python driver not available. Use `conda run -n LLM ...` or install neo4j package first.",
+      "note": "knowledge_env_not_ready",
+      "output": null
+    },
+    {
+      "case_id": "knowledge_search_marine",
+      "tool_name": "knowledge_search_unit_knowledge",
+      "status": "skipped",
+      "duration_ms": 7.404200034216046,
+      "success": false,
+      "blocked_reason": null,
+      "error": "neo4j python driver not available. Use `conda run -n LLM ...` or install neo4j package first.",
+      "note": "knowledge_env_not_ready",
+      "output": null
+    }
+  ]
+}

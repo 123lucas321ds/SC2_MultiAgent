@@ -1,0 +1,14 @@
+{
+  "engine": "neo4j",
+  "uri_env": "NEO4J_URI",
+  "username_env": "NEO4J_USERNAME",
+  "password_env": "NEO4J_PASSWORD",
+  "database_env": "NEO4J_DATABASE",
+  "uri_default": "bolt://localhost:7687",
+  "username_default": "neo4j",
+  "password_default": "20021124",
+  "database_default": "longgraphtest",
+  "max_connection_pool_size": 20,
+  "connect_timeout_sec": 5,
+  "encrypted": false
+}
